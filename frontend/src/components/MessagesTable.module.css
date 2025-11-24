@@ -1,0 +1,23 @@
+
+
+.filterBar {
+  margin-bottom: 12px;
+  padding: 8px;
+  width: 100%;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #030013;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+.table th, td {
+  padding: 0.6rem;
+}
+.table tr:nth-child(odd) {
+  background-color: #070025
+}
