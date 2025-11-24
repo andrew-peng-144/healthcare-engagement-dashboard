@@ -2,7 +2,7 @@
 
 Full-stack app that displays physician messages, provides a search bar to filter by physician ID, and allows classification of each message.
 
-It uses **FastAPI** for the backend, **React (Vite + TypeScript)** for the frontend, and **SQLite** for storage.  
+It uses **FastAPI** for the backend, **React** for the frontend, and **SQLite** for storage.  
 
 Includes **unit tests**, **API latency logging**, and a **Dockerfile**.
 
@@ -42,10 +42,10 @@ List physicians (with filters for state and specialty).
 #### Response
 ```json
 {
-    "compliance_policy_id": string,
-    "compliance_policy_name": string,
-    "keywords_matched": string[],
-    "info": string
+    "compliance_policy_id": "string",
+    "compliance_policy_name": "string",
+    "keywords_matched": "string"[],
+    "info": "string"
 }
 ```
 
@@ -60,19 +60,19 @@ List/filter messages (by physician_id and date range).
 {
     "messages": [
         {
-            "id": number,
-            "physician_id": number,
-            "channel": string,
-            "direction": string,
-            "timestamp": string,
-            "message_text": string,
-            "campaign_id": string,
-            "topic": string,
-            "compliance_tag": string,
-            "sentiment": string,
-            "delivery_status": string,
-            "response_latency_sec": string,
-            "compliance_policy_id": string
+            "id": "number",
+            "physician_id": "number",
+            "channel": "string",
+            "direction": "string",
+            "timestamp": "string",
+            "message_text": "string",
+            "campaign_id": "string",
+            "topic": "string",
+            "compliance_tag": "string",
+            "sentiment": "string",
+            "delivery_status": "string",
+            "response_latency_sec": "string",
+            "compliance_policy_id": "string"
         },
         ...
     ]
@@ -87,14 +87,14 @@ Classify the message according to the policies outlined in `backend/data/complia
 {
     "physicians": [
         {
-            "id": number,
-            "npi": string,
-            "first_name": string,
-            "last_name": string,
-            "specialty": string,
-            "state": string,
-            "consent_opt_in": string,
-            "preferred_channel": string
+            "id": "number",
+            "npi": "string",
+            "first_name": "string",
+            "last_name": "string",
+            "specialty": "string",
+            "state": "string",
+            "consent_opt_in": "string",
+            "preferred_channel": "string"
         }
     ]
 }
