@@ -34,10 +34,6 @@ export function MessagesTable() {
     fetchMessages();
   }, [filterQuery]); // run every time filterQuery changes
 
-  // console.log(data)
-  // if (!data || data.length === 0) {
-  //   return <div>No data</div>;
-  // }
 
   // Handler for button click
   const callClassify = async (messageId: string) => {
@@ -46,7 +42,6 @@ export function MessagesTable() {
         method: "POST"
       });
       const classify_result_json = await res.json();
-      console.log(classify_result_json)
       // Update state
       setData(prevData =>
         prevData!.map(message =>
@@ -65,7 +60,7 @@ export function MessagesTable() {
     <div>
       <input
         className={styles.filterBar}
-        placeholder="Filter"
+        placeholder="Filter by physician_id..."
         value={filterQuery}
         onChange={e => setFilterQuery(e.target.value)}
       />

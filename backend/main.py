@@ -1,12 +1,14 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 from datetime import datetime
 import uvicorn
 import sqlite3
+import time
+import logging
 
 app = FastAPI()
-
+logging.basicConfig(level=logging.INFO)
 
 @app.get("/physicians")
 async def list_physicians(state: str | None = None, specialty: str | None = None):
@@ -38,13 +40,13 @@ async def list_messages(physician_id: str | None = None, date_start: datetime | 
         params.append(physician_id)
 
     if date_start and date_end:
-        query += " AND created_at BETWEEN ? AND ?"
+        query += " AND timestamp BETWEEN ? AND ?"
         params += [date_start, date_end]
     elif date_start:
-        query += " AND created_at >= ?"
+        query += " AND timestamp >= ?"
         params.append(date_start)
     elif date_end:
-        query += " AND created_at <= ?"
+        query += " AND timestamp <= ?"
         params.append(date_end)
 
     cur.execute(query, params)
@@ -101,14 +103,19 @@ async def classify(message_id: int):
         return {"message":f"Message {message_id} not found."}
 
 
-    params = []
 
-# @app.get("/")
-# async def index():
-#    return {"message": "Hello World"}
+@app.middleware("http")
+async def add_process_time_header(request: Request, call_next):
+    start_time = time.perf_counter()
+    response = await call_next(request)
+    process_time = time.perf_counter() - start_time
+    response.headers["X-Process-Time"] = str(process_time)
+    logging.info(f"Process time: {(process_time*1000):.3f}ms")
+    return response
 
-#if __name__ == "__main__":
-    # uvicorn.run("main:app", host="127.0.0.1", port=8000, reload=True)
+# To test backend locally.
+if __name__ == "__main__":
+    uvicorn.run("main:app", host="127.0.0.1", port=8000, reload=True)
 
 
 # Serve the frontend static files.
