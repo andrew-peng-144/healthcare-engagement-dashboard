@@ -49,14 +49,22 @@ GET /physicians?state=NY
 #### Response
 ```json
 {
-    "compliance_policy_id": "string",
-    "compliance_policy_name": "string",
-    "keywords_matched": "string"[],
-    "info": "string"
+    "physicians": [
+        {
+            "id": 106,
+            "npi": "1526478978",
+            "first_name": "Jamie",
+            "last_name": "Martinez",
+            "specialty": "Gastroenterology",
+            "state": "NY",
+            "consent_opt_in": "True",
+            "preferred_channel": "sms"
+        }
+    ]
 }
 ```
 
-## GET /messages
+## GET `/messages`
 List/filter messages (by physician_id and date range).
 #### Params
 - `physician_id` (optional)
@@ -133,7 +141,7 @@ GET /messages?physician_id=101&date_start=2025-09-01&date_end=2025-09-30
     ]
 }
 ```
-## POST /classify/{message_id}
+## POST `/classify/{message_id}`
 Classify the message according to the policies outlined in `backend/data/compliance_policies.json`.
 #### Params
 - `message_id` (required)
